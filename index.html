@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="ZAYCEV.LAB — Игры, 3D-маскоты и мерч с характером">
   <meta property="og:description" content="Создаю брендированные мини-игры, 3D-маскотов, дизайн формы, постеры и видеоролики для бизнеса и HR за 3–5 дней.">
-  <meta property="og:image" content="https://github.io">
+  <meta property="og:image" content="https://777element42176-stack.github.io/ZAYCEV.LAB/avatar_zaycev.jpg">
 
   <!-- Плакатный шрифт Unbounded для заголовков и Manrope для текста -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1257,6 +1257,17 @@
       width: 100%;
     }
 
+    .contact-share-row {
+      margin-top: 26px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .contact-share-row .neo-btn {
+      white-space: normal;
+      text-align: center;
+    }
+
     /* ==========================================================================
        9. FOOTER
        ========================================================================== */
@@ -1658,6 +1669,7 @@
 
           <div class="hero-actions">
             <a href="#projects" class="neo-btn neo-btn--red">СМОТРЕТЬ КЕЙСЫ ↓</a>
+            <button type="button" class="neo-btn neo-btn--white js-share-site">📤 ПОДЕЛИТЬСЯ</button>
           </div>
         </div>
 
@@ -2173,6 +2185,12 @@
               </div>
             </div>
           </div>
+
+          <div class="contact-share-row">
+            <button type="button" class="neo-btn neo-btn--white neo-btn--sm js-share-site">
+              📤 ПОДЕЛИТЬСЯ ПОРТФОЛИО С КОЛЛЕГОЙ
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -2440,6 +2458,33 @@
       copyPhoneBtn?.addEventListener('click', () => {
         copyTextReliable(PHONE_RAW);
         showToast('НОМЕР СКОПИРОВАН!');
+      });
+
+      /* 6.1. Кнопка «Поделиться сайтом» (Web Share API + фолбэк копирования) */
+      const shareBtns = document.querySelectorAll('.js-share-site');
+
+      shareBtns.forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const shareUrl = window.location.href;
+          const shareData = {
+            title: 'ZAYCEV.LAB — Игры, 3D-маскоты и мерч',
+            text: 'Крутая студия Вадима Зайцева: брендированные мини-игры, 3D-маскоты, мерч и ролики за 3–5 дней:',
+            url: shareUrl
+          };
+
+          if (navigator.share) {
+            try {
+              await navigator.share(shareData);
+              return;
+            } catch (err) {
+              // Если пользователь сам закрыл системное меню отправки — не перезаписываем буфер
+              if (err && err.name === 'AbortError') return;
+            }
+          }
+
+          copyTextReliable(shareUrl);
+          showToast('ССЫЛКА СКОПИРОВАНА!');
+        });
       });
 
       /* 7. Плавное появление карточек кейсов и услуг при прокрутке */
