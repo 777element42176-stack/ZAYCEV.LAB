@@ -4,8 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#111111">
-  <title>ZAYTSEV.LAB — Игры, 3D-маскоты и мерч с характером | Вадим Зайцев</title>
-  <meta name="description" content="Креативная студия ZAYTSEV.LAB: брендированные мини-игры, 3D-маскоты, дизайн спортивной формы и мерча, 3D-постеры и видеоролики за 3–5 дней.">
+  <title>ZAYCEV.LAB — Игры, 3D-маскоты и мерч с характером | Вадим Зайцев</title>
+  <meta name="description" content="Креативная студия ZAYCEV.LAB: брендированные мини-игры, 3D-маскоты, дизайн спортивной формы и мерча, 3D-постеры и видеоролики за 3–5 дней.">
+  <link rel="icon" type="image/jpeg" href="avatar_zaycev.jpg">
+
+  <!-- OpenGraph превью для мессенджеров и соцсетей -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ZAYCEV.LAB — Игры, 3D-маскоты и мерч с характером">
+  <meta property="og:description" content="Создаю брендированные мини-игры, 3D-маскотов, дизайн формы, постеры и видеоролики для бизнеса и HR за 3–5 дней.">
+  <meta property="og:image" content="https://github.io">
 
   <!-- Плакатный шрифт Unbounded для заголовков и Manrope для текста -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,11 +24,12 @@
      * Заглушка, если локальные картинки ещё не добавлены рядом с index.html.
      * Определена в <head>, чтобы срабатывать до загрузки основного скрипта.
      */
-    window.handleImgFallback = function handleImgFallback(imgEl, label) {
+    window.handleImgFallback = function handleImgFallback(imgEl, label, size) {
       if (!imgEl || imgEl.dataset.fallbackApplied) return;
       imgEl.dataset.fallbackApplied = 'true';
-      const safeText = encodeURIComponent(label || 'ZAYTSEV.LAB');
-      imgEl.src = 'https://placehold.co/960x600/111111/FFB800?text=' + safeText;
+      const safeText = encodeURIComponent(label || 'ZAYCEV.LAB');
+      const dims = size || '960x600';
+      imgEl.src = 'https://placehold.co/' + dims + '/111111/FFB800?text=' + safeText;
     };
   </script>
 
@@ -407,34 +415,41 @@
     }
 
     /* ==========================================================================
-       5. HERO SECTION
+       5. HERO SECTION (2 КОЛОНКИ: ТЕКСТ + 3D-МАСКОТ С ГОЛОГРАММОЙ)
        ========================================================================== */
     .hero {
-      padding: 76px 0 84px;
+      padding: 68px 0 76px;
       overflow: hidden;
       border-bottom: var(--border);
     }
 
     .hero-grid {
-      max-width: 860px;
-      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      align-items: center;
+      gap: 44px;
+    }
+
+    .hero-content {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
+      align-items: flex-start;
+      text-align: left;
+      position: relative;
+      z-index: 2;
     }
 
     .hero-stickers {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
+      justify-content: flex-start;
       gap: 12px;
       margin-bottom: 24px;
     }
 
     .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(2rem, 4.4vw, 3.45rem);
+      font-size: clamp(1.95rem, 3.85vw, 3.25rem);
       font-weight: 900;
       line-height: 1.07;
       letter-spacing: -0.025em;
@@ -455,11 +470,11 @@
     }
 
     .hero-text {
-      font-size: clamp(1.02rem, 1.5vw, 1.18rem);
+      font-size: clamp(1rem, 1.4vw, 1.14rem);
       font-weight: 600;
       color: var(--ink-soft);
-      max-width: 680px;
-      margin: 0 auto 32px;
+      max-width: 590px;
+      margin: 0 0 32px;
       line-height: 1.62;
     }
 
@@ -474,12 +489,170 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       gap: 18px;
     }
 
+    /* Правая колонка — 3D-маскот без лишних рамок */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 400px;
+      padding: 12px 0 28px;
+    }
+
+    /* Мягкий графичный круг/подсветка в цветах бренда (жёлтый + красный) */
+    .hero-mascot-glow {
+      position: absolute;
+      width: min(410px, 86vw);
+      height: min(410px, 86vw);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 38% 36%, rgba(255, 184, 0, 0.72) 0%, rgba(255, 184, 0, 0.28) 44%, transparent 72%),
+        radial-gradient(circle at 68% 66%, rgba(255, 46, 46, 0.52) 0%, rgba(255, 46, 46, 0.16) 46%, transparent 74%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-mascot-glow::before {
+      content: '';
+      position: absolute;
+      inset: 9%;
+      border-radius: 50%;
+      background: conic-gradient(from 210deg, rgba(255, 184, 0, 0.85), rgba(255, 46, 46, 0.78), rgba(255, 184, 0, 0.85));
+      opacity: 0.22;
+      filter: blur(2px);
+    }
+
+    .hero-mascot-glow::after {
+      content: '';
+      position: absolute;
+      inset: 14%;
+      border-radius: 50%;
+      border: 3px dashed rgba(17, 17, 17, 0.2);
+      animation: heroOrbitSpin 28s linear infinite;
+    }
+
+    /* Контейнер фигуры маскота, штампа и голограммы */
+    .hero-mascot-figure {
+      position: relative;
+      z-index: 1;
+      display: inline-block;
+      max-width: 100%;
+      animation: mascotFloat 4s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .hero-mascot-img {
+      width: auto;
+      max-width: min(440px, 100%);
+      max-height: 500px;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 26px rgba(17, 17, 17, 0.22));
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Мягкая тень снизу, синхронная с парением маскота */
+    .hero-mascot-shadow {
+      width: 62%;
+      max-width: 260px;
+      height: 22px;
+      margin-top: 6px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(17, 17, 17, 0.3) 0%, rgba(17, 17, 17, 0.1) 50%, transparent 75%);
+      animation: mascotShadowPulse 4s ease-in-out infinite;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Фирменная круглая печать качества у плеча Зайца */
+    .hero-stamp {
+      position: absolute;
+      top: 10%;
+      left: -6px;
+      width: 76px;
+      height: 76px;
+      object-fit: contain;
+      border-radius: 50%;
+      transform: rotate(-12deg);
+      transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+      filter: drop-shadow(0 6px 12px rgba(17, 17, 17, 0.22));
+      z-index: 3;
+      cursor: pointer;
+    }
+
+    .hero-stamp:hover {
+      transform: rotate(348deg) scale(1.06);
+      filter: drop-shadow(0 8px 16px rgba(255, 46, 46, 0.32));
+    }
+
+    /* Живая CSS-голограмма ZAYCEV.LAB над раскрытой правой ладонью */
+    .hero-hologram {
+      position: absolute;
+      top: 32%;
+      right: 2%;
+      z-index: 4;
+      pointer-events: none;
+      background: transparent;
+      font-family: var(--font-display);
+      font-size: clamp(0.82rem, 1.35vw, 1.18rem);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      text-shadow: 0 0 4px rgba(255, 46, 46, 0.95), 0 0 12px #FF2E2E, 0 0 24px #FF2E2E;
+      transform: rotate(-10deg);
+      white-space: nowrap;
+      animation: holoFloat 2.8s ease-in-out infinite, holoFlicker 3.6s steps(1, end) infinite;
+      will-change: transform, opacity;
+    }
+
+    @keyframes mascotFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+
+    @keyframes mascotShadowPulse {
+      0%, 100% { transform: scaleX(1); opacity: 0.9; }
+      50% { transform: scaleX(0.82); opacity: 0.45; }
+    }
+
+    @keyframes heroOrbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes holoFloat {
+      0%, 100% { transform: rotate(-10deg) translateY(0); }
+      50% { transform: rotate(-8deg) translateY(-8px); }
+    }
+
+    @keyframes holoFlicker {
+      0%, 18%, 22%, 52%, 54%, 84%, 86%, 100% {
+        opacity: 1;
+        text-shadow: 0 0 4px rgba(255, 46, 46, 0.95), 0 0 12px #FF2E2E, 0 0 24px #FF2E2E;
+      }
+      19%, 21% {
+        opacity: 0.72;
+        text-shadow: 0 0 6px #FF2E2E, 0 0 14px #FF2E2E;
+      }
+      53% {
+        opacity: 0.85;
+        text-shadow: 0 0 4px rgba(255, 46, 46, 0.9), 0 0 10px #FF2E2E, 0 0 20px #FF2E2E;
+      }
+      85% {
+        opacity: 0.68;
+        text-shadow: 0 0 5px #FF2E2E, 0 0 12px #FF2E2E;
+      }
+    }
+
     /* ==========================================================================
-       7. PROJECTS SECTION & STICKER FILTERS
+       6. PROJECTS SECTION & STICKER FILTERS
        ========================================================================== */
     .filter-bar {
       display: flex;
@@ -651,7 +824,7 @@
       pointer-events: none;
     }
 
-    /* Видео-сетка */
+    /* Видео-сетка 3×2 */
     .video-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -699,9 +872,95 @@
       flex-shrink: 0;
     }
 
+    /* 6-я карточка-хук в сетке видео */
+    .video-cta-card {
+      background-color: var(--yellow);
+      border: var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: 5px 5px 0 var(--lime);
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--ink);
+      position: relative;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .video-cta-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .video-cta-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 900;
+      line-height: 1.25;
+      text-transform: uppercase;
+      margin: 12px 0 8px;
+    }
+
+    .video-cta-text {
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--ink-soft);
+    }
+
+    .video-cta-card .neo-btn {
+      width: 100%;
+    }
+
     /* ==========================================================================
-       8. SERVICES & PRICING SECTION (ЧЁРНЫЙ ФОН + ВИТРИНА СТИКЕРОВ)
+       7. SERVICES & PRICING SECTION (ЧЁРНЫЙ ФОН + ВИТРИНА СТИКЕРОВ)
        ========================================================================== */
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 34px;
+    }
+
+    .trust-badge {
+      background-color: var(--bg-cream);
+      color: var(--ink);
+      border: var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: 5px 5px 0 var(--lime);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .trust-badge:nth-child(2) {
+      box-shadow: 5px 5px 0 var(--yellow);
+    }
+
+    .trust-badge:nth-child(3) {
+      box-shadow: 5px 5px 0 var(--red);
+    }
+
+    .trust-check {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      background-color: var(--lime);
+      border: 2px solid #111111;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 900;
+    }
+
     .services-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -815,7 +1074,7 @@
     }
 
     /* ==========================================================================
-       9. CONTACTS SECTION (ФИНАЛЬНЫЙ ЯРКИЙ БЛОК)
+       8. CONTACTS SECTION (ФИНАЛЬНЫЙ ЯРКИЙ БЛОК)
        ========================================================================== */
     .contact-box {
       background-color: var(--yellow);
@@ -830,6 +1089,75 @@
       position: absolute;
       top: -18px;
       right: 28px;
+    }
+
+    /* Мини-карточка статуса автора над заголовком контактов */
+    .author-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 20px 10px 10px;
+      margin-bottom: 24px;
+      background-color: var(--bg-white);
+      border: var(--border);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-sm);
+      color: var(--ink);
+    }
+
+    .author-avatar-wrap {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+    }
+
+    .author-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #111111;
+      background-color: var(--bg-cream);
+    }
+
+    .online-dot {
+      position: absolute;
+      right: 1px;
+      bottom: 1px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background-color: #16D455;
+      border: 2.5px solid #111111;
+      box-shadow: 0 0 0 0 rgba(22, 212, 85, 0.7);
+      animation: onlinePulse 2s ease-out infinite;
+    }
+
+    @keyframes onlinePulse {
+      0% { box-shadow: 0 0 0 0 rgba(22, 212, 85, 0.75); }
+      70% { box-shadow: 0 0 0 10px rgba(22, 212, 85, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(22, 212, 85, 0); }
+    }
+
+    .author-status-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      line-height: 1.3;
+    }
+
+    .author-status-name {
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .author-status-sub {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #147A34;
     }
 
     .contact-title {
@@ -930,7 +1258,7 @@
     }
 
     /* ==========================================================================
-       10. FOOTER
+       9. FOOTER
        ========================================================================== */
     .footer {
       background-color: var(--bg-black);
@@ -956,8 +1284,27 @@
       color: var(--lime);
     }
 
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-stamp {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      border-radius: 50%;
+      flex-shrink: 0;
+      transition: transform 0.6s ease;
+    }
+
+    .footer-brand:hover .footer-stamp {
+      transform: rotate(180deg);
+    }
+
     /* ==========================================================================
-       11. LIGHTBOX MODAL
+       10. LIGHTBOX MODAL
        ========================================================================== */
     .lightbox {
       position: fixed;
@@ -995,6 +1342,28 @@
       border: 4px solid var(--yellow);
       border-radius: var(--radius-md);
       box-shadow: 8px 8px 0 var(--red);
+    }
+
+    .lightbox-img-wrap {
+      position: relative;
+      display: inline-flex;
+      max-width: 100%;
+      max-height: 76vh;
+    }
+
+    /* Водяной знак — штамп студии в левом верхнем углу открытой картинки */
+    .lightbox-watermark {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      border-radius: 50%;
+      opacity: 0.75;
+      pointer-events: none;
+      z-index: 2;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
     }
 
     .lightbox-caption {
@@ -1071,7 +1440,7 @@
     .lightbox-nav--next { right: 20px; }
 
     /* ==========================================================================
-       12. TOAST NOTIFICATION
+       11. TOAST NOTIFICATION
        ========================================================================== */
     .toast {
       position: fixed;
@@ -1100,15 +1469,74 @@
     }
 
     /* ==========================================================================
-       13. RESPONSIVE
+       12. SCROLL REVEAL & RESPONSIVE
        ========================================================================== */
+    .reveal-ready {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.15s ease;
+    }
+
+    .reveal-ready.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .service-card.reveal-ready.is-revealed:hover {
+      transform: translate(-3px, -3px);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-mascot-figure,
+      .hero-mascot-shadow,
+      .hero-mascot-glow::after,
+      .hero-hologram,
+      .online-dot {
+        animation: none;
+      }
+      .reveal-ready {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
     @media (max-width: 1060px) {
       .services-grid,
       .video-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
+      .trust-strip,
       .contact-grid {
         grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 34px;
+        text-align: center;
+      }
+      .hero-content {
+        align-items: center;
+        text-align: center;
+      }
+      .hero-stickers,
+      .hero-actions {
+        justify-content: center;
+      }
+      .hero-text {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-visual {
+        min-height: auto;
+        padding-top: 8px;
+      }
+      .hero-mascot-img {
+        max-height: 410px;
       }
     }
 
@@ -1130,7 +1558,22 @@
         padding: 64px 0;
       }
       .hero {
-        padding: 52px 0 64px;
+        padding: 50px 0 60px;
+      }
+      .hero-stamp {
+        width: 62px;
+        height: 62px;
+        top: 6%;
+        left: 0;
+      }
+      .hero-hologram {
+        font-size: 0.78rem;
+        top: 32%;
+        right: 2%;
+      }
+      .author-status {
+        width: 100%;
+        border-radius: var(--radius-md);
       }
       .case-card {
         padding: 20px 18px;
@@ -1160,8 +1603,8 @@
        ====================================================================== -->
   <header class="header">
     <div class="container header-inner">
-      <a href="#top" class="logo" aria-label="ZAYTSEV.LAB — наверх">
-        ZAYTSEV<span class="logo-accent">.LAB</span>
+      <a href="#top" class="logo" aria-label="ZAYCEV.LAB — наверх">
+        ZAYCEV<span class="logo-accent">.LAB</span>
       </a>
 
       <nav class="nav-desktop" aria-label="Основная навигация">
@@ -1193,13 +1636,13 @@
 
   <main id="top">
     <!-- ====================================================================
-         HERO SECTION (СВЕТЛЫЙ ФОН, ОТЦЕНТРИРОВАННЫЙ КОНТЕНТ)
+         HERO SECTION (2 КОЛОНКИ: ТЕКСТ + 3D-МАСКОТ С ГОЛОГРАММОЙ)
          ==================================================================== -->
     <section class="hero section-light">
       <div class="container hero-grid">
         <div class="hero-content">
           <div class="hero-stickers">
-            <span class="sticker sticker--red tilt-left">★ ZAYTSEV.LAB</span>
+            <span class="sticker sticker--red tilt-left">★ ZAYCEV.LAB</span>
             <span class="sticker sticker--lime tilt-right">3–5 ДНЕЙ ПОД КЛЮЧ</span>
             <span class="sticker sticker--white">ИИ-ГЕЙМДЕВ &amp; 3D</span>
           </div>
@@ -1216,6 +1659,16 @@
           <div class="hero-actions">
             <a href="#projects" class="neo-btn neo-btn--red">СМОТРЕТЬ КЕЙСЫ ↓</a>
           </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-mascot-glow" aria-hidden="true"></div>
+          <div class="hero-mascot-figure">
+            <img src="zaycev_stamp.png" alt="Фирменная печать качества ZAYCEV.LAB" class="hero-stamp" onerror="handleImgFallback(this, 'ZL', '160x160')">
+            <img src="zaycev_mascot.png" alt="3D-маскот креативной студии ZAYCEV.LAB" class="hero-mascot-img" onerror="handleImgFallback(this, 'ZAYCEV MASCOT', '480x560')">
+            <span class="hero-hologram" aria-hidden="true">ZAYCEV.LAB</span>
+          </div>
+          <div class="hero-mascot-shadow" aria-hidden="true"></div>
         </div>
       </div>
     </section>
@@ -1418,7 +1871,7 @@
             </div>
           </article>
 
-          <!-- Кейс 6: Корпоративные 3D-видеоролики -->
+          <!-- Кейс 6: Корпоративные 3D-видеоролики (сетка 3×2 с карточкой-призывом) -->
           <article class="case-card" data-category="video">
             <div class="case-header">
               <div class="case-meta">
@@ -1468,6 +1921,19 @@
                   <span class="video-badge">MP4</span>
                 </div>
               </div>
+              <!-- 6-я карточка-хук, закрывающая сетку 3×2 -->
+              <div class="video-cta-card">
+                <div>
+                  <span class="sticker sticker--lime tilt-left">ЗА 1–3 ДНЯ</span>
+                  <h4 class="video-cta-title">Нужен такой же 3D-ролик под ваш бренд?</h4>
+                  <p class="video-cta-text">
+                    Напишу сценарий, соберу анимацию и озвучку за 1–3 дня.
+                  </p>
+                </div>
+                <button type="button" class="neo-btn neo-btn--black order-service-btn" data-service="3D-видеоролик под наш бренд (от 2 500 ₽)">
+                  ОБСУДИТЬ РОЛИК →
+                </button>
+              </div>
             </div>
           </article>
         </div>
@@ -1486,6 +1952,22 @@
             <p class="section-subtitle">
               Без раздутых смет и недель согласований. Жмите «Заказать» на нужной карточке — сразу перенесёмся к контактам с выбранной услугой.
             </p>
+          </div>
+        </div>
+
+        <!-- Плашки снятия страхов перед прайсом -->
+        <div class="trust-strip" aria-label="Преимущества работы">
+          <div class="trust-badge">
+            <span class="trust-check" aria-hidden="true">✓</span>
+            <span>Сначала показываю концепт — потом собираю финал</span>
+          </div>
+          <div class="trust-badge">
+            <span class="trust-check" aria-hidden="true">✓</span>
+            <span>Игры работают в браузере и ставятся на телефон (PWA)</span>
+          </div>
+          <div class="trust-badge">
+            <span class="trust-check" aria-hidden="true">✓</span>
+            <span>Без переплат агентствам — напрямую с автором</span>
           </div>
         </div>
 
@@ -1592,6 +2074,27 @@
               </button>
             </div>
           </div>
+
+          <!-- 6-я карточка-магнит, закрывающая сетку 3×2 -->
+          <div class="service-card service-card--cream">
+            <span class="sticker sticker--lime tilt-right service-sticker">БЕСПЛАТНО</span>
+            <div>
+              <div class="service-emoji" aria-hidden="true">⚡</div>
+              <h3 class="service-title">Есть своя идея? Бесплатный разбор</h3>
+              <p class="service-desc">
+                Не знаете, с чего начать? Разберу вашу задачу за 15 минут, предложу концепт и точную смету бесплатно.
+              </p>
+            </div>
+            <div class="service-footer">
+              <div class="service-price">
+                0 ₽
+                <span class="service-price-sub">консультация и идея</span>
+              </div>
+              <button type="button" class="neo-btn neo-btn--black order-service-btn" data-service="Бесплатный разбор моей идеи">
+                ОБСУДИТЬ ИДЕЮ →
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1603,6 +2106,18 @@
       <div class="container">
         <div class="contact-box">
           <span class="sticker sticker--red tilt-right contact-sticker">ОТВЕЧАЮ БЫСТРО!</span>
+
+          <!-- Мини-карточка статуса автора -->
+          <div class="author-status">
+            <div class="author-avatar-wrap">
+              <img src="avatar_zaycev.jpg" alt="Вадим Зайцев — основатель ZAYCEV.LAB" class="author-avatar" onerror="handleImgFallback(this, 'VZ', '200x200')">
+              <span class="online-dot" aria-hidden="true"></span>
+            </div>
+            <div class="author-status-text">
+              <span class="author-status-name">Вадим Зайцев • Основатель ZAYCEV.LAB</span>
+              <span class="author-status-sub">На связи, отвечаю быстро</span>
+            </div>
+          </div>
 
           <h2 class="contact-title">ДАВАЙ СДЕЛАЕМ ЧТО-ТО МОЩНОЕ!</h2>
           <p class="contact-sub">
@@ -1645,14 +2160,14 @@
               </div>
             </div>
 
-            <!-- Telegram -->
+            <!-- Telegram (с автоподстановкой выбранной услуги) -->
             <div class="contact-card">
               <div>
                 <div class="contact-card-label">Telegram</div>
                 <div class="contact-card-value">@zaycevVK</div>
               </div>
               <div class="contact-btn-stack">
-                <a href="https://t.me/zaycevVK" target="_blank" rel="noopener noreferrer" class="neo-btn neo-btn--tg">
+                <a id="tgContactLink" href="https://t.me/zaycevVK" target="_blank" rel="noopener noreferrer" class="neo-btn neo-btn--tg">
                   TELEGRAM @zaycevVK →
                 </a>
               </div>
@@ -1668,7 +2183,10 @@
        ====================================================================== -->
   <footer class="footer">
     <div class="container footer-inner">
-      <div class="footer-logo">ZAYTSEV.LAB ★</div>
+      <div class="footer-brand">
+        <img src="zaycev_stamp.png" alt="Штамп ZAYCEV.LAB" class="footer-stamp" onerror="handleImgFallback(this, 'ZL', '100x100')">
+        <div class="footer-logo">ZAYCEV.LAB ★</div>
+      </div>
       <div>© <span id="currentYear">2026</span> Вадим Зайцев — Игры, 3D-маскоты, мерч и видео.</div>
     </div>
   </footer>
@@ -1682,7 +2200,10 @@
     <button type="button" class="lightbox-nav lightbox-nav--next" id="lightboxNext" aria-label="Следующее изображение">›</button>
 
     <div class="lightbox-stage">
-      <img src="" alt="" class="lightbox-img" id="lightboxImg">
+      <div class="lightbox-img-wrap">
+        <img src="" alt="" class="lightbox-img" id="lightboxImg">
+        <img src="zaycev_stamp.png" alt="" class="lightbox-watermark" aria-hidden="true" onerror="this.style.display='none'">
+      </div>
       <div class="lightbox-caption">
         <span class="lightbox-counter" id="lightboxCounter"></span>
         <span id="lightboxText"></span>
@@ -1747,6 +2268,9 @@
           caseCards.forEach((card) => {
             const matches = selected === 'all' || card.dataset.category === selected;
             card.classList.toggle('is-hidden', !matches);
+            if (matches) {
+              card.classList.add('is-revealed');
+            }
           });
         });
       });
@@ -1837,12 +2361,14 @@
         if (Math.abs(diffX) > 45) stepLightbox(diffX < 0 ? 1 : -1);
       }, { passive: true });
 
-      /* 5. Выбор услуги и переход к контактам */
+      /* 5. Выбор услуги, переход к контактам и умная ссылка Telegram */
       const orderBtns = document.querySelectorAll('.order-service-btn');
       const selectedServiceBox = document.getElementById('selectedServiceBox');
       const selectedServiceText = document.getElementById('selectedServiceText');
       const clearServiceBtn = document.getElementById('clearServiceBtn');
       const contactsSection = document.getElementById('contacts');
+      const tgContactLink = document.getElementById('tgContactLink');
+      const TG_BASE_URL = 'https://t.me/zaycevVK';
 
       orderBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -1850,6 +2376,10 @@
           if (selectedServiceText && selectedServiceBox) {
             selectedServiceText.textContent = serviceName;
             selectedServiceBox.classList.add('is-visible');
+          }
+          if (tgContactLink) {
+            const presetMsg = 'Привет, Вадим! Хочу обсудить: ' + serviceName;
+            tgContactLink.href = TG_BASE_URL + '?text=' + encodeURIComponent(presetMsg);
           }
           if (contactsSection) {
             contactsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1860,6 +2390,9 @@
 
       clearServiceBtn?.addEventListener('click', () => {
         selectedServiceBox?.classList.remove('is-visible');
+        if (tgContactLink) {
+          tgContactLink.href = TG_BASE_URL;
+        }
       });
 
       /* 6. Toast и копирование номера телефона */
@@ -1908,6 +2441,38 @@
         copyTextReliable(PHONE_RAW);
         showToast('НОМЕР СКОПИРОВАН!');
       });
+
+      /* 7. Плавное появление карточек кейсов и услуг при прокрутке */
+      const revealTargets = document.querySelectorAll('.case-card, .service-card');
+
+      if ('IntersectionObserver' in window && revealTargets.length) {
+        revealTargets.forEach((el) => {
+          el.classList.add('reveal-ready');
+        });
+
+        document.querySelectorAll('.service-card').forEach((card, idx) => {
+          card.style.transitionDelay = ((idx % 3) * 75) + 'ms';
+        });
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const target = entry.target;
+            target.classList.add('is-revealed');
+            observer.unobserve(target);
+            if (target.classList.contains('service-card')) {
+              setTimeout(() => {
+                target.style.transitionDelay = '';
+              }, 750);
+            }
+          });
+        }, {
+          threshold: 0.1,
+          rootMargin: '0px 0px -40px 0px'
+        });
+
+        revealTargets.forEach((el) => revealObserver.observe(el));
+      }
     })();
   </script>
 </body>
