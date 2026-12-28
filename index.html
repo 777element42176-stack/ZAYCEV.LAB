@@ -514,7 +514,28 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: flex-start;
-      gap: 18px;
+      gap: 14px;
+    }
+
+    .hero-proof {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-proof-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: var(--bg-white);
+      border: 2px solid #111111;
+      border-radius: var(--radius-sm);
+      box-shadow: 2px 2px 0 #111111;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--ink);
     }
 
     /* Правая колонка — 3D-маскот без лишних рамок */
@@ -1187,6 +1208,123 @@
       width: 100%;
     }
 
+    /* Блок «Кому это приносит результат» */
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 34px;
+    }
+
+    .audience-card {
+      background-color: #1B1C20;
+      color: var(--ink-light);
+      border: 3px solid #2F3138;
+      border-radius: var(--radius-md);
+      box-shadow: 5px 5px 0 var(--yellow);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .audience-card:nth-child(2) {
+      box-shadow: 5px 5px 0 var(--lime);
+    }
+
+    .audience-card:nth-child(3) {
+      box-shadow: 5px 5px 0 var(--red);
+    }
+
+    .audience-tag {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 4px 10px;
+      background-color: var(--yellow);
+      color: var(--ink);
+      border: 2px solid #111111;
+      border-radius: 6px;
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .audience-card:nth-child(2) .audience-tag {
+      background-color: var(--lime);
+    }
+
+    .audience-card:nth-child(3) .audience-tag {
+      background-color: var(--red);
+      color: #FFFFFF;
+    }
+
+    .audience-title {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 800;
+      line-height: 1.3;
+      color: #FFFFFF;
+    }
+
+    .audience-text {
+      font-size: 0.88rem;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--ink-muted-dark);
+    }
+
+    /* Широкий баннер бесплатного разбора под сеткой услуг */
+    .free-audit-banner {
+      margin-top: 28px;
+      background-color: var(--bg-cream);
+      color: var(--ink);
+      border: var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: 7px 7px 0 var(--lime);
+      padding: 26px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .free-audit-copy {
+      flex: 1 1 440px;
+    }
+
+    .free-audit-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.25;
+      margin: 10px 0 6px;
+    }
+
+    .free-audit-text {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .free-audit-action {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .free-audit-price {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #147A34;
+    }
+
     /* ==========================================================================
        7.1. PROCESS STEPS (КАК МЫ РАБОТАЕМ — 4 ШАГА)
        ========================================================================== */
@@ -1813,6 +1951,7 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .trust-strip,
+      .audience-grid,
       .contact-grid {
         grid-template-columns: 1fr;
       }
@@ -1829,7 +1968,8 @@
         text-align: center;
       }
       .hero-stickers,
-      .hero-actions {
+      .hero-actions,
+      .hero-proof {
         justify-content: center;
       }
       .hero-text {
@@ -1916,8 +2056,16 @@
       .case-actions,
       .case-actions .neo-btn,
       .hero-actions,
-      .hero-actions .neo-btn {
+      .hero-actions .neo-btn,
+      .free-audit-action,
+      .free-audit-action .neo-btn {
         width: 100%;
+      }
+      .free-audit-banner {
+        padding: 22px 18px;
+      }
+      .free-audit-action {
+        align-items: stretch;
       }
       .neo-btn {
         white-space: normal;
@@ -2014,12 +2162,19 @@
           </h1>
 
           <p class="hero-text">
-            Привет! Я <strong>Вадим Зайцев</strong>. Помогаю брендам, HR-командам и спортивным клубам зажигать аудиторию через брендированные мини-игры, дерзких 3D-персонажей, дизайн формы, постеры и анимацию.
+            Привет! Я <strong>Вадим Зайцев</strong>. Помогаю компаниям, HR-командам, event-агентствам и спортивным клубам зажигать аудиторию через брендированные мини-игры, дерзких 3D-маскотов, дизайн формы, постеры и анимацию.
           </p>
 
           <div class="hero-actions">
             <a href="#projects" class="neo-btn neo-btn--red">СМОТРЕТЬ КЕЙСЫ ↓</a>
-            <button type="button" class="neo-btn neo-btn--white js-share-site">📤 ПОДЕЛИТЬСЯ</button>
+            <a href="#services" class="neo-btn neo-btn--yellow">УСЛУГИ И ЦЕНЫ</a>
+            <button type="button" class="neo-btn neo-btn--white neo-btn--sm js-share-site" aria-label="Поделиться сайтом">📤 ПОДЕЛИТЬСЯ</button>
+          </div>
+
+          <div class="hero-proof" aria-label="Ключевые факты">
+            <span class="hero-proof-item">🎮 2 живые игры в портфолио</span>
+            <span class="hero-proof-item">⚡ Первый эскиз за 24 часа</span>
+            <span class="hero-proof-item">🛡️ Оплата после согласования</span>
           </div>
         </div>
 
@@ -2292,7 +2447,7 @@
                     Напишу сценарий, соберу анимацию и озвучку за 1–3 дня.
                   </p>
                 </div>
-                <button type="button" class="neo-btn neo-btn--black order-service-btn" data-service="3D-видеоролик под наш бренд (от 2 500 ₽)">
+                <button type="button" class="neo-btn neo-btn--black order-service-btn" data-service="3D-видеоролик под наш бренд (от 4 000 ₽)">
                   ОБСУДИТЬ РОЛИК →
                 </button>
               </div>
@@ -2314,7 +2469,7 @@
                 </p>
               </div>
               <div class="case-actions">
-                <button type="button" class="neo-btn neo-btn--red order-service-btn" data-service="Промо-ролик с AR/HUD-графикой (от 2 500 ₽)">
+                <button type="button" class="neo-btn neo-btn--red order-service-btn" data-service="Промо-ролик с AR/HUD-графикой (от 7 500 ₽)">
                   🎬 ЗАКАЗАТЬ РОЛИК
                 </button>
               </div>
@@ -2350,7 +2505,7 @@
                   </li>
                 </ul>
 
-                <button type="button" class="neo-btn neo-btn--yellow order-service-btn" data-service="Корпоративный видеоролик с HUD-графикой (от 2 500 ₽)">
+                <button type="button" class="neo-btn neo-btn--yellow order-service-btn" data-service="Корпоративный видеоролик с HUD-графикой (от 7 500 ₽)">
                   ОБСУДИТЬ ПОХОЖИЙ РОЛИК →
                 </button>
               </div>
@@ -2375,6 +2530,31 @@
           </div>
         </div>
 
+        <!-- Кому это приносит результат -->
+        <div class="audience-grid" aria-label="Для каких задач подходят проекты">
+          <div class="audience-card">
+            <span class="audience-tag">HR И КОРПОРАТИВЫ</span>
+            <h3 class="audience-title">Вовлечение вместо скучных слайдов</h3>
+            <p class="audience-text">
+              Мини-игры на праздники и конференции, ролики про рабочие процессы и плакаты по безопасности, которые сотрудники реально смотрят и пересылают.
+            </p>
+          </div>
+          <div class="audience-card">
+            <span class="audience-tag">БИЗНЕС И МАРКЕТИНГ</span>
+            <h3 class="audience-title">Игры с промокодами и цепляющий 3D</h3>
+            <p class="audience-text">
+              Интерактив для VK и Telegram: клиент играет, набирает очки и получает скидку или бонус. Плюс яркие 3D-ролики и маскот, которые выделяют бренд.
+            </p>
+          </div>
+          <div class="audience-card">
+            <span class="audience-tag">СПОРТКЛУБЫ И КОМАНДЫ</span>
+            <h3 class="audience-title">Единый дерзкий стиль команды</h3>
+            <p class="audience-text">
+              Фирменный 3D-маскот, дизайн игровой формы, шевроны, сувенирные значки и афиши матчей — чтобы команду узнавали с первого взгляда.
+            </p>
+          </div>
+        </div>
+
         <!-- Плашки снятия страхов перед прайсом -->
         <div class="trust-strip" aria-label="Преимущества работы">
           <div class="trust-badge">
@@ -2387,7 +2567,7 @@
           </div>
           <div class="trust-badge">
             <span class="trust-check" aria-hidden="true">✓</span>
-            <span>Без переплат агентствам — напрямую с автором</span>
+            <span>В 3–5 раз быстрее и доступнее классических агентств</span>
           </div>
         </div>
 
@@ -2399,121 +2579,138 @@
               <div class="service-emoji" aria-hidden="true">🎮</div>
               <h3 class="service-title">Брендированные мини-игры</h3>
               <p class="service-desc">
-                2048, раннер, аркада + PWA-установка на телефон. Авторские 3D-иконки, ачивки, звуки и интеграция вашего бренда.
+                2048, раннер или аркада + установка на телефон (PWA). Ваши товары/грузы, 3D-иконки, ачивки, звуки и выдача промокодов за рекорды.
               </p>
             </div>
             <div class="service-footer">
               <div class="service-price">
-                от 5 000 ₽ <span class="service-price-sub">база / от 12 000 ₽ (под ключ)</span>
+                от 9 000 ₽ <span class="service-price-sub">база / от 17 000 ₽ (под ключ с 3D)</span>
               </div>
-              <button type="button" class="neo-btn neo-btn--black order-service-btn" data-service="Брендированные мини-игры (от 5 000 ₽ база / от 12 000 ₽ под ключ)">
+              <button type="button" class="neo-btn neo-btn--black order-service-btn" data-service="Брендированные мини-игры (от 9 000 ₽ база / от 17 000 ₽ под ключ)">
                 ЗАКАЗАТЬ →
               </button>
             </div>
           </div>
 
-          <!-- Услуга 2 -->
+          <!-- Услуга 2 — Выгодный пакет -->
           <div class="service-card service-card--lime">
-            <span class="sticker sticker--black tilt-left service-sticker">NEW</span>
+            <span class="sticker sticker--black tilt-left service-sticker">ВЫГОДНО −20%</span>
             <div>
-              <div class="service-emoji" aria-hidden="true">🎬</div>
-              <h3 class="service-title">3D-видеоролики и анимация</h3>
+              <div class="service-emoji" aria-hidden="true">🚀</div>
+              <h3 class="service-title">Пакет «Под ключ» (HR / Ивент / Клуб)</h3>
               <p class="service-desc">
-                Вертикальные и горизонтальные ролики с маскотами бренда, поздравления, реклама и сторителлинг для соцсетей.
+                Всё в одном стиле: брендированная мини-игра или 3D-ролик + фирменный 3D-маскот + 2 постера с QR-кодом (или дизайн формы).
               </p>
             </div>
             <div class="service-footer">
               <div class="service-price">
-                от 2 500 ₽
-                <span class="service-price-sub">за готовый ролик</span>
+                от 22 000 ₽
+                <span class="service-price-sub">готовый набор за 3–5 дней</span>
               </div>
-              <button type="button" class="neo-btn neo-btn--black order-service-btn" data-service="3D-видеоролики и анимация (от 2 500 ₽)">
-                ЗАКАЗАТЬ →
+              <button type="button" class="neo-btn neo-btn--black order-service-btn" data-service="Пакет «Под ключ» для HR / Ивента / Клуба (от 22 000 ₽)">
+                ЗАКАЗАТЬ ПАКЕТ →
               </button>
             </div>
           </div>
 
           <!-- Услуга 3 -->
           <div class="service-card service-card--cream">
-            <span class="sticker sticker--yellow tilt-right service-sticker">ТОП</span>
+            <span class="sticker sticker--red tilt-right service-sticker">NEW</span>
             <div>
-              <div class="service-emoji" aria-hidden="true">🦁</div>
-              <h3 class="service-title">3D-маскот в любом стиле</h3>
+              <div class="service-emoji" aria-hidden="true">🎬</div>
+              <h3 class="service-title">3D-видеоролики и HUD-анимация</h3>
               <p class="service-desc">
-                Pixar, спорт, киберпанк, комикс или toy-стиль + набор эмоций для мерча, соцсетей, презентаций и игр.
+                Вертикальные и горизонтальные ролики для VK Клипов, Telegram и экранов: с маскотом, озвучкой или AR/HUD-графикой как в кейсе SOWA.
               </p>
             </div>
             <div class="service-footer">
               <div class="service-price">
-                от 2 000 ₽
-                <span class="service-price-sub">персонаж + пак эмоций</span>
+                от 4 000 ₽
+                <span class="service-price-sub">база / от 7 500 ₽ (озвучка + HUD)</span>
               </div>
-              <button type="button" class="neo-btn neo-btn--red order-service-btn" data-service="3D-маскот в любом стиле (от 2 000 ₽)">
+              <button type="button" class="neo-btn neo-btn--red order-service-btn" data-service="3D-видеоролики и HUD-анимация (от 4 000 ₽ / от 7 500 ₽ с HUD)">
                 ЗАКАЗАТЬ →
               </button>
             </div>
           </div>
 
           <!-- Услуга 4 -->
-          <div class="service-card service-card--red">
-            <span class="sticker sticker--lime tilt-left service-sticker">1–2 ДНЯ</span>
+          <div class="service-card service-card--white">
+            <span class="sticker sticker--yellow tilt-right service-sticker">ТОП</span>
             <div>
-              <div class="service-emoji" aria-hidden="true">👕</div>
-              <h3 class="service-title">Дизайн мерча, формы и знаков отличия</h3>
+              <div class="service-emoji" aria-hidden="true">🦁</div>
+              <h3 class="service-title">3D-маскот в любом стиле</h3>
               <p class="service-desc">
-                Спортивная форма, спецодежда, шевроны, сувенирные значки, флаги и фирменные награды с 3D-подачей.
+                Pixar, спорт, киберпанк, комикс или toy-стиль + набор эмоций в PNG без фона для соцсетей, мерча, презентаций и игр.
               </p>
             </div>
             <div class="service-footer">
               <div class="service-price">
-                от 1 500 ₽
-                <span class="service-price-sub">концепт и визуализация</span>
+                от 3 000 ₽
+                <span class="service-price-sub">персонаж + пак эмоций</span>
               </div>
-              <button type="button" class="neo-btn neo-btn--yellow order-service-btn" data-service="Дизайн мерча, формы и знаков отличия (от 1 500 ₽)">
+              <button type="button" class="neo-btn neo-btn--black order-service-btn" data-service="3D-маскот в любом стиле (от 3 000 ₽)">
                 ЗАКАЗАТЬ →
               </button>
             </div>
           </div>
 
           <!-- Услуга 5 -->
-          <div class="service-card service-card--white">
+          <div class="service-card service-card--red">
+            <span class="sticker sticker--lime tilt-left service-sticker">1–2 ДНЯ</span>
             <div>
-              <div class="service-emoji" aria-hidden="true">🖼️</div>
-              <h3 class="service-title">Рекламные 3D-постеры и плакаты</h3>
+              <div class="service-emoji" aria-hidden="true">👕</div>
+              <h3 class="service-title">Дизайн мерча, формы и знаков отличия</h3>
               <p class="service-desc">
-                Яркие афиши, юбилейные плакаты, оформление стендов, акций и обучающих материалов по безопасности.
+                Спортивная форма, спецодежда, шевроны, сувенирные значки, флаги и фирменные награды с наглядной 3D-подачей.
               </p>
             </div>
             <div class="service-footer">
               <div class="service-price">
-                от 1 000 ₽
-                <span class="service-price-sub">за готовый постер</span>
+                от 2 500 ₽
+                <span class="service-price-sub">концепт и 3D-визуализация</span>
               </div>
-              <button type="button" class="neo-btn neo-btn--black order-service-btn" data-service="Рекламные 3D-постеры и плакаты (от 1 000 ₽)">
+              <button type="button" class="neo-btn neo-btn--yellow order-service-btn" data-service="Дизайн мерча, формы и знаков отличия (от 2 500 ₽)">
                 ЗАКАЗАТЬ →
               </button>
             </div>
           </div>
 
-          <!-- 6-я карточка-магнит, закрывающая сетку 3×2 -->
+          <!-- Услуга 6 -->
           <div class="service-card service-card--cream">
-            <span class="sticker sticker--lime tilt-right service-sticker">БЕСПЛАТНО</span>
             <div>
-              <div class="service-emoji" aria-hidden="true">⚡</div>
-              <h3 class="service-title">Есть своя идея? Бесплатный разбор</h3>
+              <div class="service-emoji" aria-hidden="true">🖼️</div>
+              <h3 class="service-title">Рекламные 3D-постеры и плакаты</h3>
               <p class="service-desc">
-                Не знаете, с чего начать? Разберу вашу задачу за 15 минут, предложу концепт и точную смету бесплатно.
+                Яркие афиши, юбилейные плакаты, оформление стендов, акций и обучающих материалов по безопасности в высоком разрешении.
               </p>
             </div>
             <div class="service-footer">
               <div class="service-price">
-                0 ₽
-                <span class="service-price-sub">консультация и идея</span>
+                от 1 500 ₽
+                <span class="service-price-sub">за постер • скидка на серию от 3 шт</span>
               </div>
-              <button type="button" class="neo-btn neo-btn--black order-service-btn" data-service="Бесплатный разбор моей идеи">
-                ОБСУДИТЬ ИДЕЮ →
+              <button type="button" class="neo-btn neo-btn--black order-service-btn" data-service="Рекламные 3D-постеры и плакаты (от 1 500 ₽)">
+                ЗАКАЗАТЬ →
               </button>
             </div>
+          </div>
+        </div>
+
+        <!-- Широкий блок бесплатного разбора -->
+        <div class="free-audit-banner">
+          <div class="free-audit-copy">
+            <span class="sticker sticker--lime tilt-left">БЕСПЛАТНО • 15 МИНУТ</span>
+            <h3 class="free-audit-title">Есть своя идея или нестандартная задача?</h3>
+            <p class="free-audit-text">
+              Расскажите, что нужно (корпоратив, акция, команда или продукт) — предложу 2–3 рабочих варианта, покажу примеры и назову точную цену без обязательств.
+            </p>
+          </div>
+          <div class="free-audit-action">
+            <span class="free-audit-price">0 ₽ — разбор и концепт</span>
+            <button type="button" class="neo-btn neo-btn--red order-service-btn" data-service="Бесплатный разбор моей идеи (0 ₽)">
+              ⚡ ОБСУДИТЬ ИДЕЮ →
+            </button>
           </div>
         </div>
       </div>
@@ -2607,6 +2804,26 @@
             </summary>
             <div class="faq-answer">
               Отдаю файлы в высоком разрешении (PNG без фона для печати и соцсетей, JPG/PDF для стендов и MP4 для видео).
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>Можно ли добавить в игру промокоды, призы или ссылку на наш Telegram/сайт?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              Да! Можно настроить выдачу промокода или купона за определённый счёт, экран победы с вашей кнопкой перехода и удобный QR-код для печати на стендах и флаерах.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>Работаете ли с event- и маркетинговыми агентствами?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              Да, с радостью подключаюсь как быстрый продакшн-партнёр под корпоративы, конференции и рекламные кампании ваших клиентов — соблюдаю сроки (1–5 дней) и формат под вашу подачу.
             </div>
           </details>
         </div>
