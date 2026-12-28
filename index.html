@@ -231,6 +231,30 @@
     .neo-btn--black {
       background-color: var(--bg-black);
       color: #FFFFFF;
+      box-shadow: 5px 5px 0 var(--yellow);
+    }
+
+    .neo-btn--black:hover {
+      box-shadow: 7px 7px 0 var(--yellow);
+    }
+
+    .neo-btn--black:active {
+      box-shadow: 2px 2px 0 var(--yellow);
+    }
+
+    .service-card--yellow .neo-btn--black,
+    .video-cta-card .neo-btn--black {
+      box-shadow: 5px 5px 0 var(--bg-white);
+    }
+
+    .service-card--yellow .neo-btn--black:hover,
+    .video-cta-card .neo-btn--black:hover {
+      box-shadow: 7px 7px 0 var(--bg-white);
+    }
+
+    .service-card--yellow .neo-btn--black:active,
+    .video-cta-card .neo-btn--black:active {
+      box-shadow: 2px 2px 0 var(--bg-white);
     }
 
     .neo-btn--vk {
@@ -482,7 +506,7 @@
       color: var(--ink);
       font-weight: 800;
       background: linear-gradient(180deg, transparent 58%, var(--yellow) 58%);
-      padding: 0 3px;
+      padding: 0 1px 0 3px;
     }
 
     .hero-actions {
@@ -775,7 +799,7 @@
 
     .gallery-item {
       position: relative;
-      background-color: #16181D;
+      background: radial-gradient(circle at center, #23262E 0%, #14161B 100%);
       border: var(--border);
       border-radius: var(--radius-md);
       box-shadow: var(--shadow-sm);
@@ -798,7 +822,7 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      background-color: #16181D;
+      background-color: transparent;
       padding: 4px;
       transition: transform 0.25s ease;
     }
@@ -809,19 +833,26 @@
 
     .gallery-zoom-tag {
       position: absolute;
-      right: 10px;
-      bottom: 10px;
-      padding: 5px 10px;
+      right: 8px;
+      bottom: 8px;
+      padding: 4px 8px;
       background-color: var(--yellow);
       color: var(--ink);
       border: 2px solid #111111;
       border-radius: 6px;
       box-shadow: 2px 2px 0 #111111;
       font-family: var(--font-display);
-      font-size: 0.68rem;
+      font-size: 0.62rem;
       font-weight: 800;
       text-transform: uppercase;
       pointer-events: none;
+      opacity: 0.9;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .gallery-item:hover .gallery-zoom-tag {
+      opacity: 1;
+      transform: scale(1.04);
     }
 
     /* Видео-сетка 3×2 */
@@ -843,8 +874,8 @@
 
     .video-card video {
       width: 100%;
-      aspect-ratio: 16 / 10;
-      background-color: #0E0E0E;
+      aspect-ratio: 4 / 3;
+      background: radial-gradient(circle at center, #23262E 0%, #101216 100%);
       object-fit: contain;
     }
 
@@ -1075,9 +1106,13 @@
     }
 
     .service-card--red {
-      background-color: var(--red);
+      background-color: #D91E1E;
       color: #FFFFFF;
       box-shadow: 7px 7px 0 var(--yellow);
+    }
+
+    .service-card--red .service-desc {
+      opacity: 1;
     }
 
     .service-card--white {
@@ -1557,8 +1592,11 @@
     }
 
     .footer-stamp {
-      width: 32px;
-      height: 32px;
+      width: 38px;
+      height: 38px;
+      padding: 3px;
+      background-color: var(--bg-cream);
+      border: 2px solid var(--lime);
       object-fit: contain;
       border-radius: 50%;
       flex-shrink: 0;
@@ -2211,35 +2249,35 @@
             </div>
             <div class="video-grid">
               <div class="video-card">
-                <video controls playsinline preload="metadata" src="case_video_book.mp4"></video>
+                <video controls playsinline preload="metadata" data-preview-time="0.2" src="case_video_book.mp4"></video>
                 <div class="video-caption">
                   <span>3D-книга бренда</span>
                   <span class="video-badge">MP4</span>
                 </div>
               </div>
               <div class="video-card">
-                <video controls playsinline preload="metadata" src="case_video_1.mp4"></video>
+                <video controls playsinline preload="metadata" data-preview-time="0.2" src="case_video_1.mp4"></video>
                 <div class="video-caption">
                   <span>3D-анимация #1</span>
                   <span class="video-badge">MP4</span>
                 </div>
               </div>
               <div class="video-card">
-                <video controls playsinline preload="metadata" src="case_video_2.mp4"></video>
+                <video controls playsinline preload="metadata" data-preview-time="0.2" src="case_video_2.mp4"></video>
                 <div class="video-caption">
                   <span>Корпоративный ролик #2</span>
                   <span class="video-badge">MP4</span>
                 </div>
               </div>
               <div class="video-card">
-                <video controls playsinline preload="metadata" src="case_video_3.mp4"></video>
+                <video controls playsinline preload="metadata" data-preview-time="0.2" src="case_video_3.mp4"></video>
                 <div class="video-caption">
                   <span>Промо-анимация #3</span>
                   <span class="video-badge">MP4</span>
                 </div>
               </div>
               <div class="video-card">
-                <video controls playsinline preload="metadata" src="case_video_4.mp4"></video>
+                <video controls playsinline preload="metadata" data-preview-time="1.0" src="case_video_4.mp4"></video>
                 <div class="video-caption">
                   <span>3D-анимация #4</span>
                   <span class="video-badge">MP4</span>
@@ -2725,6 +2763,7 @@
           const isOpen = mobileMenu.classList.toggle('is-open');
           burgerBtn.classList.toggle('is-open', isOpen);
           burgerBtn.setAttribute('aria-expanded', String(isOpen));
+          burgerBtn.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
         });
 
         mobileMenu.querySelectorAll('.mobile-nav-link').forEach((link) => {
@@ -2732,6 +2771,7 @@
             mobileMenu.classList.remove('is-open');
             burgerBtn.classList.remove('is-open');
             burgerBtn.setAttribute('aria-expanded', 'false');
+            burgerBtn.setAttribute('aria-label', 'Открыть меню');
           });
         });
       }
@@ -2955,7 +2995,7 @@
       });
 
       /* 7. Плавное появление карточек кейсов и услуг при прокрутке */
-      const revealTargets = document.querySelectorAll('.case-card, .service-card');
+      const revealTargets = Array.from(document.querySelectorAll('.case-card, .service-card'));
 
       if ('IntersectionObserver' in window && revealTargets.length) {
         revealTargets.forEach((el) => {
@@ -2966,25 +3006,92 @@
           card.style.transitionDelay = ((idx % 3) * 75) + 'ms';
         });
 
+        const revealElement = (target, observer) => {
+          if (target.classList.contains('is-revealed')) return;
+          target.classList.add('is-revealed');
+          if (observer) observer.unobserve(target);
+          if (target.classList.contains('service-card')) {
+            setTimeout(() => {
+              target.style.transitionDelay = '';
+            }, 750);
+          }
+        };
+
         const revealObserver = new IntersectionObserver((entries, observer) => {
           entries.forEach((entry) => {
             if (!entry.isIntersecting) return;
-            const target = entry.target;
-            target.classList.add('is-revealed');
-            observer.unobserve(target);
-            if (target.classList.contains('service-card')) {
-              setTimeout(() => {
-                target.style.transitionDelay = '';
-              }, 750);
-            }
+            revealElement(entry.target, observer);
           });
         }, {
-          threshold: 0.1,
-          rootMargin: '0px 0px -40px 0px'
+          threshold: 0.01,
+          rootMargin: '80px 0px 80px 0px'
         });
 
         revealTargets.forEach((el) => revealObserver.observe(el));
+
+        const revealVisibleOrPassed = () => {
+          const triggerBottom = window.innerHeight + 80;
+          revealTargets.forEach((el) => {
+            if (el.classList.contains('is-revealed') || el.classList.contains('is-hidden')) return;
+            const rect = el.getBoundingClientRect();
+            if (rect.top <= triggerBottom) {
+              revealElement(el, revealObserver);
+            }
+          });
+        };
+
+        requestAnimationFrame(revealVisibleOrPassed);
+        window.addEventListener('scroll', revealVisibleOrPassed, { passive: true });
+        window.addEventListener('resize', revealVisibleOrPassed, { passive: true });
+        window.addEventListener('hashchange', () => {
+          requestAnimationFrame(revealVisibleOrPassed);
+          setTimeout(revealVisibleOrPassed, 250);
+        });
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener('click', () => {
+            setTimeout(revealVisibleOrPassed, 150);
+            setTimeout(revealVisibleOrPassed, 550);
+          });
+        });
       }
+
+      /* 8. Превью-кадры для видео (чтобы не было чёрного экрана на 0:00) */
+      document.querySelectorAll('video[data-preview-time]').forEach((video) => {
+        const previewTime = parseFloat(video.dataset.previewTime || '0.2');
+        video.addEventListener('loadedmetadata', () => {
+          if (!video.paused || video.currentTime > 0 || !Number.isFinite(video.duration)) return;
+          const safeTime = Math.min(previewTime, Math.max(0.05, video.duration - 0.1));
+          if (safeTime > 0) {
+            video.dataset.previewSeeked = 'true';
+            try {
+              video.currentTime = safeTime;
+            } catch (err) {
+              // Игнорируем, если браузер запретил перемотку до взаимодействия
+            }
+          }
+        }, { once: true });
+
+        video.addEventListener('play', () => {
+          if (video.dataset.previewSeeked === 'true') {
+            delete video.dataset.previewSeeked;
+            try {
+              video.currentTime = 0;
+            } catch (err) {
+              // Игнорируем ошибку перемотки
+            }
+          }
+        });
+      });
+
+      /* 9. Доступность FAQ: синхронизация aria-expanded у <summary> */
+      document.querySelectorAll('.faq-item').forEach((detailsEl) => {
+        const summaryEl = detailsEl.querySelector('.faq-summary');
+        if (!summaryEl) return;
+        summaryEl.setAttribute('aria-expanded', String(detailsEl.open));
+        detailsEl.addEventListener('toggle', () => {
+          summaryEl.setAttribute('aria-expanded', String(detailsEl.open));
+        });
+      });
     })();
   </script>
 </body>
