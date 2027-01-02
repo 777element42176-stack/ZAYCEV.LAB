@@ -848,6 +848,16 @@
       aspect-ratio: 4 / 3;
     }
 
+    .case-gallery--posters .gallery-item {
+      aspect-ratio: 3 / 4;
+      background: #0D0D0D;
+    }
+
+    .case-gallery--posters .gallery-item img {
+      object-fit: cover;
+      padding: 0;
+    }
+
     .gallery-item:hover {
       transform: translate(-2px, -2px);
       box-shadow: var(--shadow-md);
@@ -1656,7 +1666,7 @@
 
     .contact-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px;
     }
 
@@ -1929,8 +1939,134 @@
        ========================================================================== */
     .reveal-ready {
       opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.15s ease;
+      transform: translateY(18px);
+      transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.15s ease;
+    }
+
+    /* ==========================================================================
+       12.1. STUDIO UPGRADES (STATUS PILL, STATS PROOF BAR, CASE INDICES)
+       ========================================================================== */
+    .header-brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      background-color: var(--bg-black);
+      color: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      box-shadow: 2px 2px 0 var(--lime);
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .header-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--lime);
+      box-shadow: 0 0 0 3px rgba(180, 255, 57, 0.25);
+      animation: statusPulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes statusPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.7; }
+    }
+
+    .stats-bar-section {
+      background-color: var(--bg-black);
+      border-bottom: var(--border);
+      padding: 28px 0;
+    }
+
+    .stats-bar-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .stat-tile {
+      border: var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: 4px 4px 0 #FFFFFF;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .stat-tile:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 #FFFFFF;
+    }
+
+    .stat-tile--white { background-color: var(--bg-white); color: var(--ink); }
+    .stat-tile--lime { background-color: var(--lime); color: var(--ink); }
+    .stat-tile--yellow { background-color: var(--yellow); color: var(--ink); }
+    .stat-tile--red { background-color: var(--red); color: #FFFFFF; }
+
+    .stat-tile-num {
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 2.6vw, 2.2rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-tile-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      line-height: 1.25;
+      opacity: 0.92;
+    }
+
+    .case-index {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 10px;
+      background-color: var(--bg-black);
+      color: var(--lime);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-sm);
+      box-shadow: 2px 2px 0 var(--ink);
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    @media (max-width: 1024px) {
+      .header-status-pill {
+        display: none;
+      }
+      .stats-bar-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .stats-bar-section {
+        padding: 20px 0;
+      }
+      .stats-bar-grid {
+        gap: 12px;
+      }
+      .stat-tile {
+        padding: 14px 14px;
+      }
     }
 
     .reveal-ready.is-revealed {
@@ -2130,7 +2266,13 @@
        ====================================================================== -->
   <header class="header">
     <div class="container header-inner">
-      <a href="#top" class="logo">ZAYCEV<span class="logo-accent">.LAB</span></a>
+      <div class="header-brand-wrap">
+        <a href="#top" class="logo">ZAYCEV<span class="logo-accent">.LAB</span></a>
+        <span class="header-status-pill" aria-label="Статус студии: беру проекты">
+          <span class="header-status-dot" aria-hidden="true"></span>
+          БЕРУ ПРОЕКТЫ
+        </span>
+      </div>
 
       <nav class="nav-desktop" aria-label="Основная навигация">
         <a href="#projects" class="nav-link">Проекты</a>
@@ -2205,13 +2347,39 @@
     </section>
 
     <!-- ====================================================================
+         STATS / PROOF BAR (НЕОБРУТАЛИСТСКИЙ БЛОК ЦИФР)
+         ==================================================================== -->
+    <section class="stats-bar-section" aria-label="Ключевые показатели студии">
+      <div class="container">
+        <div class="stats-bar-grid">
+          <div class="stat-tile stat-tile--white">
+            <span class="stat-tile-num">08</span>
+            <span class="stat-tile-label">Реализованных кейсов в портфолио</span>
+          </div>
+          <div class="stat-tile stat-tile--lime">
+            <span class="stat-tile-num">02</span>
+            <span class="stat-tile-label">Живые браузерные игры на сайте</span>
+          </div>
+          <div class="stat-tile stat-tile--yellow">
+            <span class="stat-tile-num">ОТ 1 ДНЯ</span>
+            <span class="stat-tile-label">Первые концепты и эскизы</span>
+          </div>
+          <div class="stat-tile stat-tile--red">
+            <span class="stat-tile-num">0 ₽</span>
+            <span class="stat-tile-label">Предоплата до согласования эскизов</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
          PROJECTS SECTION (СВЕТЛЫЙ ФОН + 6 КЕЙСОВ БЕЗ ДУБЛЕЙ)
          ==================================================================== -->
     <section class="section section-light" id="projects">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="sticker sticker--yellow tilt-left" style="margin-bottom: 14px;">ПОРТФОЛИО • 7 КЕЙСОВ</span>
+            <span class="sticker sticker--yellow tilt-left" style="margin-bottom: 14px;">ПОРТФОЛИО • 8 КЕЙСОВ</span>
             <h2 class="section-title">РЕАЛИЗОВАННЫЕ ПРОЕКТЫ</h2>
             <p class="section-subtitle">
               Выбирайте категорию, кликайте на любые превью для просмотра во весь экран и запускайте рабочие мини-игры прямо сейчас.
@@ -2235,6 +2403,7 @@
             <div class="case-header">
               <div class="case-meta">
                 <div class="case-badges">
+                  <span class="case-index">01</span>
                   <span class="sticker sticker--lime">ИГРЫ</span>
                   <span class="sticker sticker--red tilt-right">ХИТ • ОНЛАЙН-БИТВА ГОРОДОВ</span>
                 </div>
@@ -2274,6 +2443,7 @@
             <div class="case-header">
               <div class="case-meta">
                 <div class="case-badges">
+                  <span class="case-index">02</span>
                   <span class="sticker sticker--lime">ИГРЫ</span>
                   <span class="sticker sticker--yellow tilt-left">АРКАДА</span>
                 </div>
@@ -2305,6 +2475,7 @@
             <div class="case-header">
               <div class="case-meta">
                 <div class="case-badges">
+                  <span class="case-index">03</span>
                   <span class="sticker sticker--yellow">МЕРЧ И ФОРМА</span>
                   <span class="sticker sticker--white">4 РАБОТЫ</span>
                 </div>
@@ -2339,6 +2510,7 @@
             <div class="case-header">
               <div class="case-meta">
                 <div class="case-badges">
+                  <span class="case-index">04</span>
                   <span class="sticker sticker--red">3D-МАСКОТЫ</span>
                   <span class="sticker sticker--lime tilt-right">ЛЮБОЙ СТИЛЬ</span>
                 </div>
@@ -2368,21 +2540,22 @@
             </div>
           </article>
 
-          <!-- Кейс 5: 3D-постеры и плакаты -->
-          <article class="case-card" data-category="posters" data-gallery-group="case-posters">
+          <!-- Кейс 5: Рекламные CGI-постеры и FOOH -->
+          <article class="case-card" data-category="posters" data-gallery-group="case-cgi-ads">
             <div class="case-header">
               <div class="case-meta">
                 <div class="case-badges">
-                  <span class="sticker sticker--black">ПОСТЕРЫ</span>
-                  <span class="sticker sticker--yellow">9 ПЛАКАТОВ</span>
+                  <span class="case-index">05</span>
+                  <span class="sticker sticker--red">РЕКЛАМА / CGI</span>
+                  <span class="sticker sticker--lime tilt-right">FOOH &amp; КОНЦЕПТЫ</span>
                 </div>
-                <h3 class="case-title">3D-постеры и плакаты</h3>
+                <h3 class="case-title">Рекламные CGI-постеры и 3D-наружка</h3>
                 <p class="case-desc">
-                  Коммерческие рекламные CGI-постеры для брендов и товаров, а также детализированные 3D-плакаты для праздников, мотивации, инструктажей по безопасности, стендов и внутренних коммуникаций.
+                  Коммерческий арт-дирекшн для брендов, соцсетей и наружной рекламы: вирусные 3D-билборды (FOOH), концептуальные постеры с идеей и журнальные key-visuals.
                 </p>
               </div>
             </div>
-            <div class="case-gallery case-gallery--cols-3 case-gallery--portrait">
+            <div class="case-gallery case-gallery--cols-3 case-gallery--posters">
               <div class="gallery-item" data-lightbox-src="case_poster_standout.jpg" data-lightbox-caption="Рекламный 3D-постер «Выделяйся» — ZAYCEV.LAB">
                 <img src="case_poster_standout.jpg" alt="Рекламный 3D-постер Выделяйся — ZAYCEV.LAB" loading="lazy" onerror="handleImgFallback(this, '3D-постер Выделяйся')">
                 <span class="gallery-zoom-tag">ZOOM ⤢</span>
@@ -2395,6 +2568,25 @@
                 <img src="case_poster_coffee.jpg" alt="Рекламный CGI-постер Запуск дня — ZAYCEV.LAB" loading="lazy" onerror="handleImgFallback(this, 'CGI-постер Запуск дня')">
                 <span class="gallery-zoom-tag">ZOOM ⤢</span>
               </div>
+            </div>
+          </article>
+
+          <!-- Кейс 6: Корпоративные 3D-постеры и плакаты -->
+          <article class="case-card" data-category="posters" data-gallery-group="case-posters">
+            <div class="case-header">
+              <div class="case-meta">
+                <div class="case-badges">
+                  <span class="case-index">06</span>
+                  <span class="sticker sticker--black">ПОСТЕРЫ</span>
+                  <span class="sticker sticker--yellow">6 ПЛАКАТОВ</span>
+                </div>
+                <h3 class="case-title">Корпоративные 3D-постеры и плакаты</h3>
+                <p class="case-desc">
+                  Серия детализированных 3D-плакатов для праздников, мотивации, инструктажей по безопасности, стендов и внутренних коммуникаций.
+                </p>
+              </div>
+            </div>
+            <div class="case-gallery case-gallery--cols-3 case-gallery--portrait">
               <div class="gallery-item" data-lightbox-src="case_poster_siberia.jpg" data-lightbox-caption="3D-постер «Сибирь» — вариант 1">
                 <img src="case_poster_siberia.jpg" alt="3D-постер Сибирь 1" loading="lazy" onerror="handleImgFallback(this, 'Постер Сибирь 1')">
                 <span class="gallery-zoom-tag">ZOOM ⤢</span>
@@ -2427,6 +2619,7 @@
             <div class="case-header">
               <div class="case-meta">
                 <div class="case-badges">
+                  <span class="case-index">07</span>
                   <span class="sticker sticker--lime">ВИДЕО</span>
                   <span class="sticker sticker--red tilt-left">NEW</span>
                 </div>
@@ -2493,6 +2686,7 @@
             <div class="case-header">
               <div class="case-meta">
                 <div class="case-badges">
+                  <span class="case-index">08</span>
                   <span class="sticker sticker--lime">ВИДЕО</span>
                   <span class="sticker sticker--red tilt-right">HUD / AR-ГРАФИКА</span>
                   <span class="sticker sticker--yellow">9:16 REELS</span>
@@ -2884,12 +3078,12 @@
             </div>
           </div>
 
-          <h2 class="contact-title">ДАВАЙ СДЕЛАЕМ ЧТО-ТО МОЩНОЕ!</h2>
+          <h2 class="contact-title">ДАВАЙТЕ СДЕЛАЕМ ЧТО-ТО МОЩНОЕ!</h2>
           <div class="contact-guarantee">
             <span class="sticker sticker--lime">🛡️ БЕЗ РИСКА: ОПЛАТА ПОСЛЕ СОГЛАСОВАНИЯ ЭСКИЗОВ</span>
           </div>
           <p class="contact-sub">
-            Нужна брендированная игра, 3D-маскот, мерч или ролик? Пиши или звони — обсудим идею и соберём концепт уже в первый день.
+            Нужна брендированная игра, 3D-маскот, рекламный CGI-постер, мерч или ролик? Пишите или звоните — обсудим задачу и соберём первый концепт уже в первый день.
           </p>
 
           <!-- Плашка выбранной услуги -->
@@ -2938,6 +3132,22 @@
                 <a id="tgContactLink" href="https://t.me/zaycevVK" target="_blank" rel="noopener noreferrer" class="neo-btn neo-btn--tg">
                   TELEGRAM @zaycevVK →
                 </a>
+              </div>
+            </div>
+
+            <!-- Почта + копирование -->
+            <div class="contact-card">
+              <div>
+                <div class="contact-card-label">Почта для брифов и КП</div>
+                <div class="contact-card-value">777element42@mail.ru</div>
+              </div>
+              <div class="contact-btn-stack">
+                <a href="mailto:777element42@mail.ru?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%83%20ZAYCEV.LAB" class="neo-btn neo-btn--black">
+                  ✉️ НАПИСАТЬ НА ПОЧТУ
+                </a>
+                <button type="button" class="neo-btn neo-btn--yellow neo-btn--sm" id="copyEmailBtn">
+                  📋 СКОПИРОВАТЬ ПОЧТУ
+                </button>
               </div>
             </div>
           </div>
@@ -3218,6 +3428,13 @@
         showToast('НОМЕР СКОПИРОВАН!');
       });
 
+      const copyEmailBtn = document.getElementById('copyEmailBtn');
+      const EMAIL_RAW = '777element42@mail.ru';
+      copyEmailBtn?.addEventListener('click', () => {
+        copyTextReliable(EMAIL_RAW);
+        showToast('ПОЧТА СКОПИРОВАНА!');
+      });
+
       /* 6.1. Кнопка «Поделиться сайтом» (Web Share API + фолбэк копирования) */
       const shareBtns = document.querySelectorAll('.js-share-site');
 
@@ -3253,8 +3470,8 @@
           el.classList.add('reveal-ready');
         });
 
-        document.querySelectorAll('.service-card').forEach((card, idx) => {
-          card.style.transitionDelay = ((idx % 3) * 75) + 'ms';
+        document.querySelectorAll('.service-card').forEach((card) => {
+          card.style.transitionDelay = '0ms';
         });
 
         const revealElement = (target, observer) => {
